@@ -1,0 +1,226 @@
+{
+  "dataset": {
+    "source": "Kaggle: IMDB 50K Movie Reviews (TEST your BERT)",
+    "license": "GNU Lesser General Public License v3.0 (as stated on Kaggle dataset page)",
+    "train_rows_raw": 25000,
+    "test_rows_raw": 25000,
+    "train_columns_raw": [
+      "text",
+      "sentiment"
+    ],
+    "test_columns_raw": [
+      "text",
+      "sentiment"
+    ],
+    "missing_train": {
+      "text": 0,
+      "sentiment": 0
+    },
+    "missing_test": {
+      "text": 0,
+      "sentiment": 0
+    },
+    "duplicates_train_raw": 96,
+    "duplicates_test_raw": 199,
+    "train_after_dedup": 24902,
+    "test_after_internal_dedup": 24799,
+    "cross_split_exact_overlaps_removed_from_test": 123,
+    "test_clean_rows_after_overlap_removal": 24676,
+    "total_clean_rows_for_dashboard": 49578,
+    "train_sentiment_distribution": {
+      "positive": 12471,
+      "negative": 12431
+    },
+    "test_sentiment_distribution": {
+      "positive": 12411,
+      "negative": 12265
+    },
+    "duplicate_removal_policy": "Exact text duplicates removed within each split; exact train-test overlaps removed from test evaluation to prevent data leakage."
+  },
+  "model": {
+    "name": "TF-IDF + Logistic Regression",
+    "ngram_range": [
+      1,
+      1
+    ],
+    "min_df": 2,
+    "training_sample_rows": 10000,
+    "test_sample_rows": 10000,
+    "sample_strategy": "stratified, random_state=42; full cleaned data retained for EDA/dashboard",
+    "max_features": 12000,
+    "sublinear_tf": true,
+    "C": 2.0,
+    "max_iter": 300,
+    "random_state": 42,
+    "vocabulary_size": 12000
+  },
+  "train": {
+    "accuracy": 0.9578,
+    "precision_macro": 0.9578447630131579,
+    "recall_macro": 0.9577925319488818,
+    "f1_macro": 0.9577983777696415,
+    "precision_positive": 0.9537000395726157,
+    "recall_positive": 0.9624600638977636,
+    "f1_positive": 0.9580600278274697
+  },
+  "test": {
+    "accuracy": 0.882,
+    "precision_macro": 0.8821543193955954,
+    "recall_macro": 0.881940549859795,
+    "f1_macro": 0.8819727309797656,
+    "precision_positive": 0.8758297540023429,
+    "recall_positive": 0.8918489065606362,
+    "f1_positive": 0.8837667454688731
+  },
+  "baseline": {
+    "name": "Majority class (always positive on 50/50 tie)",
+    "class": "positive",
+    "accuracy": 0.503,
+    "precision_macro": 0.2515,
+    "recall_macro": 0.5,
+    "f1_macro": 0.334664005322688,
+    "precision_positive": 0.503,
+    "recall_positive": 1.0,
+    "f1_positive": 0.669328010645376
+  },
+  "confusion_matrix": {
+    "labels": [
+      "negative",
+      "positive"
+    ],
+    "matrix": [
+      [
+        4334,
+        636
+      ],
+      [
+        544,
+        4486
+      ]
+    ]
+  },
+  "classification_report": {
+    "negative": {
+      "precision": 0.8884788847888478,
+      "recall": 0.8720321931589538,
+      "f1-score": 0.880178716490658,
+      "support": 4970.0
+    },
+    "positive": {
+      "precision": 0.8758297540023429,
+      "recall": 0.8918489065606362,
+      "f1-score": 0.8837667454688731,
+      "support": 5030.0
+    },
+    "accuracy": 0.882,
+    "macro avg": {
+      "precision": 0.8821543193955954,
+      "recall": 0.881940549859795,
+      "f1-score": 0.8819727309797656,
+      "support": 10000.0
+    },
+    "weighted avg": {
+      "precision": 0.8821163720032359,
+      "recall": 0.882,
+      "f1-score": 0.8819834950667002,
+      "support": 10000.0
+    }
+  },
+  "quality": {
+    "rows": 49578,
+    "missing_values_after_cleaning": {
+      "text_clean": 0,
+      "sentiment": 0,
+      "split": 0,
+      "char_count": 0,
+      "word_count": 0,
+      "sentence_count": 0,
+      "avg_word_length": 0,
+      "punctuation_count": 0,
+      "exclamation_count": 0,
+      "uppercase_ratio": 0,
+      "text_length_band": 0
+    },
+    "duplicates_removed_train": 98,
+    "duplicates_removed_test_internal": 201,
+    "cross_split_overlap_removed": 123,
+    "numeric_summary": {
+      "char_count": {
+        "count": 49578.0,
+        "mean": 1288.0908064060673,
+        "std": 973.4854963904836,
+        "min": 32.0,
+        "25%": 690.0,
+        "50%": 956.0,
+        "75%": 1562.0,
+        "max": 13593.0
+      },
+      "word_count": {
+        "count": 49578.0,
+        "mean": 231.13705675904635,
+        "std": 171.02809048641151,
+        "min": 6.0,
+        "25%": 127.0,
+        "50%": 173.0,
+        "75%": 280.0,
+        "max": 2473.0
+      },
+      "sentence_count": {
+        "count": 49578.0,
+        "mean": 13.155875589979427,
+        "std": 9.372959991118677,
+        "min": 1.0,
+        "25%": 7.0,
+        "50%": 11.0,
+        "75%": 16.0,
+        "max": 282.0
+      },
+      "avg_word_length": {
+        "count": 49578.0,
+        "mean": 4.398133277893066,
+        "std": 0.30003732442855835,
+        "min": 3.085714340209961,
+        "25%": 4.199999809265137,
+        "50%": 4.387930870056152,
+        "75%": 4.584814548492432,
+        "max": 12.180000305175781
+      },
+      "punctuation_count": {
+        "count": 49578.0,
+        "mean": 40.577373028359354,
+        "std": 32.881134465110435,
+        "min": 0.0,
+        "25%": 20.0,
+        "50%": 30.0,
+        "75%": 50.0,
+        "max": 471.0
+      },
+      "exclamation_count": {
+        "count": 49578.0,
+        "mean": 0.9783775061519222,
+        "std": 2.9152487382682186,
+        "min": 0.0,
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 1.0,
+        "max": 282.0
+      },
+      "uppercase_ratio": {
+        "count": 49578.0,
+        "mean": 0.03596274554729462,
+        "std": 0.020365677773952484,
+        "min": 0.0,
+        "25%": 0.024273511953651905,
+        "50%": 0.032258063554763794,
+        "75%": 0.04280155524611473,
+        "max": 1.0
+      }
+    },
+    "word_count_outliers_iqr": 3701,
+    "word_count_iqr_bounds": [
+      0.0,
+      509.5
+    ]
+  },
+  "train_test_accuracy_gap": 0.07579999999999998
+}

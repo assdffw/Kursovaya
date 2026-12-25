@@ -1,0 +1,9 @@
+{
+  "python_note": "Run with requirements.txt",
+  "random_seed": 42,
+  "train_script": "train.py",
+  "input_files": [
+    "data/source/train.csv.zip",
+    "data/source/test.csv.zip"
+  ]
+}

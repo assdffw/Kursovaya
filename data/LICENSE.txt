@@ -1,0 +1,13 @@
+Dataset: IMDB 50K Movie Reviews (TEST your BERT)
+Kaggle source: https://www.kaggle.com/datasets/atulanandjha/imdb-50k-movie-reviews-test-your-bert
+Publisher/uploader: Atul Anand Jha
+License shown on the Kaggle dataset metadata page: GNU Lesser General Public License v3.0 (LGPL-3.0).
+
+The Kaggle page identifies the source as the Large Movie Review Dataset v1.0 from Maas et al. (2011).
+Please retain this attribution and review the Kaggle dataset page and the referenced license text before any redistribution outside this coursework.
+
+Original research reference:
+Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y., & Potts, C. (2011).
+Learning Word Vectors for Sentiment Analysis. Proceedings of the 49th Annual Meeting of the Association
+for Computational Linguistics: Human Language Technologies, pp. 142-150.
+https://aclanthology.org/P11-1015/
